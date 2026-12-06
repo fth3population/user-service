@@ -12,15 +12,25 @@
     "start": "nest start",
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
-    "start:prod": "node dist/src/main",
+    "start:prod": "node dist/main",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\"",
-    "lint:fix": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix"
+    "lint:fix": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
+    "migrate": "node ./migrations/tools/add-migration.js",
+    "migrate:up": "sequelize-cli db:migrate --config sequelize.config.js",
+    "migrate:down": "sequelize-cli db:migrate:undo --config sequelize.config.js"
   },
   "dependencies": {
     "@nestjs/common": "^12.6.3",
+    "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.6.3",
     "@nestjs/platform-express": "^12.6.3",
-    "rxjs": "^7.8.1"
+    "@nestjs/sequelize": "^12.0.1",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1",
+    "rxjs": "^7.8.1",
+    "sequelize": "^6.37.8",
+    "sequelize-typescript": "^2.1.6",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@nestjs/cli": "11.0.24",
@@ -30,6 +40,7 @@
     "eslint-config-prettier": "^9.0.0",
     "eslint-plugin-prettier": "^5.0.0",
     "prettier": "^3.0.0",
+    "sequelize-cli": "^6.6.5",
     "ts-node": "^10.9.1",
     "typescript": "^5.1.3"
   }

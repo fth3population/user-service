@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { appConfig, dbConfig } from './configuration/configs';
 import { SequelizeModule } from '@nestjs/sequelize';
 import { UsersModule } from './users/users.module';
+import { HealthModule } from './health/health.module';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { UsersModule } from './users/users.module';
     }),
     SequelizeModule.forRootAsync(dbConfig.asProvider()),
     UsersModule,
+    HealthModule,
   ],
   controllers: [],
   providers: [],

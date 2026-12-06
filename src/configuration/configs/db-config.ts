@@ -4,11 +4,11 @@ import { IDBConfig } from '../interfaces';
 
 const dbSchema = z.object({
   DB_DIALECT: z.literal('postgres'),
-  DB_HOST: z.string(),
+  DB_HOST: z.string().min(1),
   DB_PORT: z.coerce.number().int().positive().default(5432),
-  DB_USERNAME: z.string(),
-  DB_PASSWORD: z.string(),
-  DB_DATABASE: z.string(),
+  DB_USERNAME: z.string().min(1),
+  DB_PASSWORD: z.string().min(1),
+  DB_DATABASE: z.string().min(1),
   DB_AUTO_LOAD_MODELS: z.stringbool().default(true),
   DB_SYNCHRONIZE: z.stringbool().default(false),
 });

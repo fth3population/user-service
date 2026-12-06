@@ -8,7 +8,7 @@ import { UsersModule } from './users/users.module';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      load: [appConfig, dbConfig]
+      load: [appConfig, dbConfig],
     }),
     SequelizeModule.forRootAsync(dbConfig.asProvider()),
     UsersModule,

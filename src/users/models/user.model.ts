@@ -1,9 +1,31 @@
-import { Column, CreatedAt, DataType, DeletedAt, Model, Table, UpdatedAt } from 'sequelize-typescript';
+import {
+  Column,
+  CreatedAt,
+  DataType,
+  DeletedAt,
+  Model,
+  Table,
+  UpdatedAt,
+} from 'sequelize-typescript';
+import { IUser } from '../interfaces/user.interface';
+import {
+  CreationOptional,
+  InferAttributes,
+  InferCreationAttributes,
+} from 'sequelize';
 
 @Table({ tableName: 'users', underscored: true, paranoid: true })
-export class User extends Model<User> {
-  @Column({ type: DataType.UUID, primaryKey: true, allowNull: false, defaultValue: DataType.UUIDV4 })
-  id: string;
+export class User
+  extends Model<InferAttributes<User>, InferCreationAttributes<User>>
+  implements IUser
+{
+  @Column({
+    type: DataType.UUID,
+    primaryKey: true,
+    allowNull: false,
+    defaultValue: DataType.UUIDV4,
+  })
+  id: CreationOptional<string>;
 
   @Column({ type: DataType.TEXT, allowNull: false })
   name: string;
@@ -12,11 +34,11 @@ export class User extends Model<User> {
   email: string;
 
   @CreatedAt
-  createdAt: Date;
+  createdAt: CreationOptional<Date>;
 
   @UpdatedAt
-  updatedAt: Date;
+  updatedAt: CreationOptional<Date>;
 
   @DeletedAt
-  deletedAt: Date | null;
+  deletedAt: CreationOptional<Date | null>;
 }

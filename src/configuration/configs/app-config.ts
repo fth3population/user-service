@@ -4,6 +4,7 @@ import { registerAs } from '@nestjs/config';
 
 const appSchema = z.object({
   PORT: z.coerce.number().int().positive().default(3000),
+  API_KEY: z.string().min(1),
 });
 
 export const appConfig = registerAs('app-config', (): IAppConfig => {
@@ -11,5 +12,6 @@ export const appConfig = registerAs('app-config', (): IAppConfig => {
 
   return {
     port: validatedEnv.PORT,
+    apiKey: validatedEnv.API_KEY,
   };
 });

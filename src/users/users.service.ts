@@ -2,6 +2,7 @@ import {
   BadRequestException,
   ConflictException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { UsersProvider } from './users.provider';
@@ -13,13 +14,24 @@ import { UniqueConstraintError } from 'sequelize';
 
 @Injectable()
 export class UsersService {
+  private readonly logger = new Logger(UsersService.name);
+
   constructor(private readonly usersProvider: UsersProvider) {}
 
-  async createUser(createUserReqDto: CreateUserReqDto): Promise<IUser> {
+  async createUser(
+    createUserReqDto: CreateUserReqDto,
+    correlationId: string,
+  ): Promise<IUser> {
     try {
-      return await this.usersProvider.createOne(createUserReqDto);
+      const user = await this.usersProvider.createOne(createUserReqDto);
+      this.logger.log(
+        `Successfully created user with email: ${user.email}, correlationId: ${correlationId}`,
+      );
+      return user;
     } catch (error) {
-      console.error('An error occurred while creating user', error.message);
+      this.logger.error(
+        `An error occurred while creating user: ${error.message}, correlationId: ${correlationId}`,
+      );
       if (error instanceof UniqueConstraintError) {
         throw new ConflictException(
           `User with email: ${createUserReqDto.email} already exists`,
@@ -29,22 +41,29 @@ export class UsersService {
     }
   }
 
-  async getUserById(userId: string): Promise<IUser> {
+  async getUserById(userId: string, correlationId: string): Promise<IUser> {
     try {
       const user = await this.usersProvider.findOneById(userId);
       if (!user) {
         throw new NotFoundException(`User with id ${userId} not found`);
       }
 
+      this.logger.log(
+        `Successfully found user with email: ${user.email}, correlationId: ${correlationId}`,
+      );
+
       return user;
     } catch (error) {
-      console.error('An error occurred while getting user', error.message);
+      this.logger.error(
+        `An error occurred while getting user: ${error.message}, correlationId: ${correlationId}`,
+      );
       throw error;
     }
   }
 
   async getUsersByFilter(
     getUsersByFilterReqDto: GetUsersByFilterReqDto,
+    correlationId: string,
   ): Promise<IUser[]> {
     try {
       const { createdFrom, createdTo } = getUsersByFilterReqDto;
@@ -54,9 +73,18 @@ export class UsersService {
         );
       }
 
-      return await this.usersProvider.findByFilter(getUsersByFilterReqDto);
+      const users = await this.usersProvider.findByFilter(
+        getUsersByFilterReqDto,
+      );
+      this.logger.log(
+        `Successfully found users: ${users.length}, correlationId: ${correlationId}`,
+      );
+
+      return users;
     } catch (error) {
-      console.error('An error occurred while getting users', error.message);
+      this.logger.error(
+        `An error occurred while getting users: ${error.message}, correlationId: ${correlationId}`,
+      );
       throw error;
     }
   }
@@ -64,6 +92,7 @@ export class UsersService {
   async updateUser(
     userId: string,
     updateUserReqDto: UpdateUserReqDto,
+    correlationId: string,
   ): Promise<void> {
     try {
       if (!updateUserReqDto.name && !updateUserReqDto.email) {
@@ -79,8 +108,14 @@ export class UsersService {
       if (!affectedCount) {
         throw new NotFoundException(`User with id ${userId} not found`);
       }
+
+      this.logger.log(
+        `Successfully updated user with id: ${userId}, correlationId: ${correlationId}`,
+      );
     } catch (error) {
-      console.error('An error occurred while updating user', error.message);
+      this.logger.error(
+        `An error occurred while updating user: ${error.message}, correlationId: ${correlationId}`,
+      );
       if (error instanceof UniqueConstraintError) {
         throw new ConflictException(
           `User with email: ${updateUserReqDto.email} already exists`,
@@ -90,14 +125,20 @@ export class UsersService {
     }
   }
 
-  async deleteUser(userId: string): Promise<void> {
+  async deleteUser(userId: string, correlationId: string): Promise<void> {
     try {
       const affectedCount = await this.usersProvider.deleteOneById(userId);
       if (!affectedCount) {
         throw new NotFoundException(`User with id ${userId} not found`);
       }
+
+      this.logger.log(
+        `Successfully deleted user with id: ${userId}, correlationId: ${correlationId}`,
+      );
     } catch (error) {
-      console.error('An error occurred while deleting user', error.message);
+      this.logger.error(
+        `An error occurred while deleting user: ${error.message}, correlationId: ${correlationId}`,
+      );
       throw error;
     }
   }

@@ -17,9 +17,10 @@ import { UpdateUserReqDto } from './dto/update-user.dto';
 import { IUser } from './interfaces/user.interface';
 import { GetUsersByFilterReqDto } from './dto/get-users-by-filter.dto';
 import { CorrelationId } from '../shared/decorators/correlation-id.decorator';
+import { ThrottlerGuard } from '@nestjs/throttler';
 
 @Controller('users')
-@UseGuards(AuthGuard)
+@UseGuards(ThrottlerGuard, AuthGuard)
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 

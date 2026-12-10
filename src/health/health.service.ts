@@ -4,24 +4,37 @@ import { DbStatus, HealthStatus } from './interfaces/enums';
 import { ReadyResDto } from './dto/ready.dto';
 import { InjectConnection } from '@nestjs/sequelize';
 import { Sequelize } from 'sequelize';
+import { AuditService } from '../audit/audit.service';
 
 @Injectable()
 export class HealthService {
-  constructor(@InjectConnection() private readonly sequelize: Sequelize) {}
+  constructor(
+    @InjectConnection() private readonly sequelize: Sequelize,
+    private readonly auditService: AuditService,
+  ) {}
 
   live(): LiveResDto {
     return { status: HealthStatus.Ok };
   }
 
-  async ready(): Promise<ReadyResDto> {
-    try {
-      await this.sequelize.authenticate();
-      return { status: HealthStatus.Ok, db: DbStatus.Up };
-    } catch {
+  async ready(): Promise<ReadyResDto & { audit: DbStatus }> {
+    const [dbResult, auditResult] = await Promise.allSettled([
+      this.sequelize.authenticate(),
+      this.auditService.ping(),
+    ]);
+
+    const db = dbResult.status === 'fulfilled' ? DbStatus.Up : DbStatus.Down;
+    const audit =
+      auditResult.status === 'fulfilled' ? DbStatus.Up : DbStatus.Down;
+
+    if (db === DbStatus.Down || audit === DbStatus.Down) {
       throw new ServiceUnavailableException({
         status: HealthStatus.Error,
-        db: DbStatus.Down,
+        db,
+        audit,
       });
     }
+
+    return { status: HealthStatus.Ok, db, audit };
   }
 }

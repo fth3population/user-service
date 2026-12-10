@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package audit;
+
+import "google/protobuf/empty.proto";
+
+enum AuditLogAction {
+  AUDIT_LOG_ACTION_UNSPECIFIED = 0;
+  AUDIT_LOG_ACTION_USER_CREATED = 1;
+  AUDIT_LOG_ACTION_USER_UPDATED = 2;
+  AUDIT_LOG_ACTION_USER_DELETED = 3;
+}
+
+enum AuditLogEntityType {
+  AUDIT_LOG_ENTITY_TYPE_UNSPECIFIED = 0;
+  AUDIT_LOG_ENTITY_TYPE_USER = 1;
+}
+
+service AuditService {
+  rpc CreateLog (LogRequest) returns (google.protobuf.Empty);
+  rpc Ping (google.protobuf.Empty) returns (google.protobuf.Empty);
+}
+
+message LogRequest {
+  AuditLogAction action = 1;
+  AuditLogEntityType entity_type = 2;
+  string entity_id = 3;
+  string timestamp = 4;
+}

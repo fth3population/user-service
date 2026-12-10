@@ -11,12 +11,18 @@ import { IUser } from './interfaces/user.interface';
 import { UpdateUserReqDto } from './dto/update-user.dto';
 import { GetUsersByFilterReqDto } from './dto/get-users-by-filter.dto';
 import { UniqueConstraintError } from 'sequelize';
+import { AuditService } from '../audit/audit.service';
+import { LogAction } from '../audit/enums/log-action.enum';
+import { LogEntityType } from '../audit/enums/log-entity-type.enum';
 
 @Injectable()
 export class UsersService {
   private readonly logger = new Logger(UsersService.name);
 
-  constructor(private readonly usersProvider: UsersProvider) {}
+  constructor(
+    private readonly usersProvider: UsersProvider,
+    private readonly auditService: AuditService,
+  ) {}
 
   async createUser(
     createUserReqDto: CreateUserReqDto,
@@ -27,6 +33,17 @@ export class UsersService {
       this.logger.log(
         `Successfully created user with email: ${user.email}, correlationId: ${correlationId}`,
       );
+
+      await this.auditService.createLog(
+        {
+          action: LogAction.UserCreated,
+          entityType: LogEntityType.User,
+          entityId: user.id,
+          timestamp: new Date().toISOString(),
+        },
+        correlationId,
+      );
+
       return user;
     } catch (error) {
       this.logger.error(
@@ -109,6 +126,16 @@ export class UsersService {
         throw new NotFoundException(`User with id ${userId} not found`);
       }
 
+      await this.auditService.createLog(
+        {
+          action: LogAction.UserUpdated,
+          entityType: LogEntityType.User,
+          entityId: userId,
+          timestamp: new Date().toISOString(),
+        },
+        correlationId,
+      );
+
       this.logger.log(
         `Successfully updated user with id: ${userId}, correlationId: ${correlationId}`,
       );
@@ -131,6 +158,16 @@ export class UsersService {
       if (!affectedCount) {
         throw new NotFoundException(`User with id ${userId} not found`);
       }
+
+      await this.auditService.createLog(
+        {
+          action: LogAction.UserDeleted,
+          entityType: LogEntityType.User,
+          entityId: userId,
+          timestamp: new Date().toISOString(),
+        },
+        correlationId,
+      );
 
       this.logger.log(
         `Successfully deleted user with id: ${userId}, correlationId: ${correlationId}`,

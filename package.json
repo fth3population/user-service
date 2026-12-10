@@ -20,9 +20,11 @@
     "migrate:down": "sequelize-cli db:migrate:undo --config sequelize.config.js"
   },
   "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
     "@nestjs/common": "^12.6.3",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.6.3",
+    "@nestjs/microservices": "^12.6.3",
     "@nestjs/platform-express": "^12.6.3",
     "@nestjs/sequelize": "^12.0.1",
     "@nestjs/throttler": "^6.8.0",

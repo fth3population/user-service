@@ -36,12 +36,8 @@ export class AuditProvider implements OnModuleInit {
     const metadata = new Metadata();
     metadata.add('x-api-key', this.auditConfigToken.apiKey);
 
-    return this.auditService.Ping(
-      {},
-      metadata,
-      {
-        deadline: new Date(Date.now() + this.auditConfigToken.timeoutPingMs),
-      },
-    );
+    return this.auditService.Ping({}, metadata, {
+      deadline: new Date(Date.now() + this.auditConfigToken.timeoutPingMs),
+    });
   }
 }

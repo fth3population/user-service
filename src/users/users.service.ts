@@ -65,6 +65,16 @@ export class UsersService {
         throw new NotFoundException(`User with id ${userId} not found`);
       }
 
+      await this.auditService.createLog(
+        {
+          action: LogAction.UserViewed,
+          entityType: LogEntityType.User,
+          entityId: user.id,
+          timestamp: new Date().toISOString(),
+        },
+        correlationId,
+      );
+
       this.logger.log(
         `Successfully found user with email: ${user.email}, correlationId: ${correlationId}`,
       );
@@ -95,6 +105,16 @@ export class UsersService {
       );
       this.logger.log(
         `Successfully found users: ${users.length}, correlationId: ${correlationId}`,
+      );
+
+      await this.auditService.createLog(
+        {
+          action: LogAction.UsersSearched,
+          entityType: LogEntityType.User,
+          entityId: '*',
+          timestamp: new Date().toISOString(),
+        },
+        correlationId,
       );
 
       return users;

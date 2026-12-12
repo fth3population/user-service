@@ -30,9 +30,7 @@ export class UsersService {
   ): Promise<IUser> {
     try {
       const user = await this.usersProvider.createOne(createUserReqDto);
-      this.logger.log(
-        `Successfully created user with email: ${user.email}, correlationId: ${correlationId}`,
-      );
+      this.logger.log(`Successfully created user with id: ${user.id}`);
 
       await this.auditService.createLog(
         {
@@ -47,7 +45,7 @@ export class UsersService {
       return user;
     } catch (error) {
       this.logger.error(
-        `An error occurred while creating user: ${error.message}, correlationId: ${correlationId}`,
+        `An error occurred while creating user: ${error.message}`,
       );
       if (error instanceof UniqueConstraintError) {
         throw new ConflictException(
@@ -75,14 +73,12 @@ export class UsersService {
         correlationId,
       );
 
-      this.logger.log(
-        `Successfully found user with email: ${user.email}, correlationId: ${correlationId}`,
-      );
+      this.logger.log(`Successfully found user with id: ${user.id}`);
 
       return user;
     } catch (error) {
       this.logger.error(
-        `An error occurred while getting user: ${error.message}, correlationId: ${correlationId}`,
+        `An error occurred while getting user: ${error.message}`,
       );
       throw error;
     }
@@ -103,9 +99,7 @@ export class UsersService {
       const users = await this.usersProvider.findByFilter(
         getUsersByFilterReqDto,
       );
-      this.logger.log(
-        `Successfully found users: ${users.length}, correlationId: ${correlationId}`,
-      );
+      this.logger.log(`Successfully found users: ${users.length}`);
 
       await this.auditService.createLog(
         {
@@ -120,7 +114,7 @@ export class UsersService {
       return users;
     } catch (error) {
       this.logger.error(
-        `An error occurred while getting users: ${error.message}, correlationId: ${correlationId}`,
+        `An error occurred while getting users: ${error.message}`,
       );
       throw error;
     }
@@ -156,12 +150,10 @@ export class UsersService {
         correlationId,
       );
 
-      this.logger.log(
-        `Successfully updated user with id: ${userId}, correlationId: ${correlationId}`,
-      );
+      this.logger.log(`Successfully updated user with id: ${userId}`);
     } catch (error) {
       this.logger.error(
-        `An error occurred while updating user: ${error.message}, correlationId: ${correlationId}`,
+        `An error occurred while updating user: ${error.message}`,
       );
       if (error instanceof UniqueConstraintError) {
         throw new ConflictException(
@@ -189,12 +181,10 @@ export class UsersService {
         correlationId,
       );
 
-      this.logger.log(
-        `Successfully deleted user with id: ${userId}, correlationId: ${correlationId}`,
-      );
+      this.logger.log(`Successfully deleted user with id: ${userId}`);
     } catch (error) {
       this.logger.error(
-        `An error occurred while deleting user: ${error.message}, correlationId: ${correlationId}`,
+        `An error occurred while deleting user: ${error.message}`,
       );
       throw error;
     }

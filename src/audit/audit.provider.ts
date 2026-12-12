@@ -25,6 +25,7 @@ export class AuditProvider implements OnModuleInit {
   createLog(createLogDto: CreateLogDto, requestId: string): Observable<void> {
     const metadata = new Metadata();
     metadata.add('x-request-id', requestId);
+    metadata.add('x-api-key', this.auditConfigToken.apiKey);
 
     return this.auditService.CreateLog(createLogDto, metadata, {
       deadline: new Date(Date.now() + this.auditConfigToken.timeoutWriteMs),
@@ -32,8 +33,12 @@ export class AuditProvider implements OnModuleInit {
   }
 
   ping(): Observable<void> {
+    const metadata = new Metadata();
+    metadata.add('x-api-key', this.auditConfigToken.apiKey);
+
     return this.auditService.Ping(
       {},
+      metadata,
       {
         deadline: new Date(Date.now() + this.auditConfigToken.timeoutPingMs),
       },

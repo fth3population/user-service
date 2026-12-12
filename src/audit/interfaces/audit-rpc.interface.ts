@@ -8,5 +8,10 @@ export interface AuditRpc {
     metadata: Metadata,
     options: CallOptions,
   ): Observable<void>;
-  Ping(pingDto: Record<string, never>, options: CallOptions): Observable<void>;
+
+  Ping(
+    pingDto: Record<string, never>,
+    metadata: Metadata,
+    options: CallOptions
+  ): Observable<void>;
 }

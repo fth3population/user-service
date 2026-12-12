@@ -7,4 +7,5 @@ export interface IDBConfig {
   database: string;
   autoLoadModels: boolean;
   synchronize: boolean;
+  logging: boolean;
 }

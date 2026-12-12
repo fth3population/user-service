@@ -11,6 +11,7 @@ const dbSchema = z.object({
   DB_DATABASE: z.string().min(1),
   DB_AUTO_LOAD_MODELS: z.stringbool().default(true),
   DB_SYNCHRONIZE: z.stringbool().default(false),
+  DB_LOGGING: z.stringbool().default(false),
 });
 
 export const dbConfig = registerAs('db-config', (): IDBConfig => {
@@ -25,5 +26,6 @@ export const dbConfig = registerAs('db-config', (): IDBConfig => {
     database: validatedEnv.DB_DATABASE,
     autoLoadModels: validatedEnv.DB_AUTO_LOAD_MODELS,
     synchronize: validatedEnv.DB_SYNCHRONIZE,
+    logging: validatedEnv.DB_LOGGING,
   };
 });

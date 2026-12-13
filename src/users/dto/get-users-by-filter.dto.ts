@@ -1,6 +1,5 @@
 import {
   IsDate,
-  IsEmail,
   IsEnum,
   IsInt,
   IsOptional,
@@ -28,7 +27,7 @@ export class GetUsersByFilterReqDto {
   @IsOptional()
   name?: string;
 
-  @IsEmail()
+  @IsString()
   @IsOptional()
   email?: string;
 

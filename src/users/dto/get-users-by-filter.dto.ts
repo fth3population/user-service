@@ -1,14 +1,17 @@
 import {
   IsDate,
+  IsEmail,
   IsEnum,
   IsInt,
   IsOptional,
   IsString,
+  Matches,
   Max,
   Min,
 } from 'class-validator';
-import { SortBy, SortDir } from '../interfaces/enums';
 import { Expose } from 'class-transformer';
+import { SortBy } from '../enums/sort-by.enum';
+import { SortDir } from '../enums/sort-dir.enum';
 
 export class GetUsersByFilterReqDto {
   @IsInt()
@@ -21,10 +24,11 @@ export class GetUsersByFilterReqDto {
   limit: number;
 
   @IsString()
+  @Matches(/\S/)
   @IsOptional()
   name?: string;
 
-  @IsString()
+  @IsEmail()
   @IsOptional()
   email?: string;
 

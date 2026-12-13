@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { AuditProvider } from './audit.provider';
 import { CreateLogDto } from './dto/create-log.dto';
-import { lastValueFrom } from 'rxjs';
+import { firstValueFrom } from 'rxjs';
 
 @Injectable()
 export class AuditService {
@@ -13,7 +13,7 @@ export class AuditService {
     requestId: string,
   ): Promise<void> {
     try {
-      await lastValueFrom(
+      await firstValueFrom(
         this.auditProvider.createLog(createLogDto, requestId),
       );
     } catch (error) {
@@ -24,6 +24,6 @@ export class AuditService {
   }
 
   async ping(): Promise<void> {
-    await lastValueFrom(this.auditProvider.ping());
+    await firstValueFrom(this.auditProvider.ping());
   }
 }

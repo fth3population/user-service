@@ -7,7 +7,8 @@ import { UpdateUserReqDto } from './dto/update-user.dto';
 import { GetUsersByFilterReqDto } from './dto/get-users-by-filter.dto';
 import { Op, WhereOptions } from 'sequelize';
 import { containsPattern } from '../utils/orm.utils';
-import { SortBy, SortDir } from './interfaces/enums';
+import { SortBy } from './enums/sort-by.enum';
+import { SortDir } from './enums/sort-dir.enum';
 
 @Injectable()
 export class UsersProvider {
@@ -65,7 +66,7 @@ export class UsersProvider {
       offset: (page - 1) * limit,
       order: [
         [sortBy, sortDir],
-        ['id', 'ASC'],
+        ['id', SortDir.Asc],
       ],
     });
   }

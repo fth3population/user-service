@@ -1,6 +1,8 @@
-import { DbStatus, HealthStatus } from '../interfaces/enums';
+import { ReadinessStatus } from '../enums/readiness-status.enum';
+import { HealthStatus } from '../enums/health-status.enum';
 
 export class ReadyResDto {
   status: HealthStatus;
-  db: DbStatus;
+  db: ReadinessStatus;
+  grpc: ReadinessStatus;
 }
